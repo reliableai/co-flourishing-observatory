@@ -22,7 +22,7 @@ This design examines observable responses. Establishing what people in a communi
 
 ## Code
 
-The pipeline lives in this folder. `config/models.yaml` lists the model grid and languages, `src/wgl/declarations.py` generates declarations from configurable value clauses (with one-clause-removed variants), and raw outputs go to `data/runs/`.
+The pipeline lives in this folder. `config/models.yaml` lists the model grid and languages, `src/wgl/declarations.py` generates declarations from configurable value clauses (and balanced mixes of clauses, to see which ones matter), and raw outputs go to `data/runs/`.
 
 ```bash
 cd studies/wellbeing-steerability
