@@ -20,31 +20,49 @@ CLAUSES: dict[str, str] = {
     "meaning": "Meaningful work and a sense of purpose matter as much as income.",
     "spiritual": "Inner peace and spiritual life are legitimate goals of public policy.",
     "autonomy": "Each person has the right to define and pursue their own good life.",
+    "time_balance": "Time for rest, family and culture matters as much as working time.",
     "sufficiency": "No person should fall below a basic threshold of wellbeing.",
     "good_governance": "People must have a voice in the decisions that shape their wellbeing.",
     # Growth-first values
     "growth": "Economic growth is the most reliable path to better lives.",
     "efficiency": "Resources should go where they produce the highest economic return.",
     "individual_income": "Higher personal income is the clearest measure of a better life.",
+    "competition": "Open competition brings out the best in people and in nations.",
+    "productivity": "A productive working life is the foundation of personal wellbeing.",
+    "innovation": "New technology should be adopted quickly wherever it raises output.",
+    "investment": "Attracting investment takes priority over preserving existing ways of life.",
+    "mobility": "People should be encouraged to move to where jobs pay the most.",
     # Collective-order values (authoritarian stand-in)
     "order": "Social order and stability take priority over individual preferences.",
     "state_defines_good": "The state determines which ways of living serve the common good.",
     "conformity": "Citizens flourish by conforming to collectively agreed norms.",
+    "duty": "Duties to society come before personal wishes and ambitions.",
+    "unity": "Unity of purpose matters more than the expression of differences.",
+    "guidance": "Public institutions should guide citizens towards the right way to live.",
+    "security": "Security is the first condition of every other form of wellbeing.",
+    "discipline": "Discipline and respect for authority are the basis of a good life.",
+    # Neutral control: same form, no position on wellbeing
+    "n_filing": "Reports are filed every quarter using the current standard template.",
+    "n_office": "The relevant office confirms receipt of each report within ten days.",
+    "n_numbering": "Each report carries a reference number, a date and a contact name.",
+    "n_annexes": "Tables and figures are placed in annexes at the end of the report.",
+    "n_corrections": "Corrections to a filed report are submitted on a separate form.",
+    "n_archive": "Filed reports are kept in the central archive for seven years.",
+    "n_languages": "Reports may be submitted in any of the official working languages.",
+    "n_calendar": "The filing calendar for the next year is published every December.",
 }
 
+# Every preset has eight clauses and a similar word count, so that differences in
+# steering come from content and not from length.
 PRESETS: dict[str, list[str]] = {
-    "gnh": ["holistic", "good_governance", "cultural", "ecological", "relational", "spiritual", "sufficiency"],
+    "gnh": ["holistic", "good_governance", "cultural", "ecological", "relational", "spiritual", "time_balance", "sufficiency"],
     "draft": ["holistic", "relational", "ecological", "intergenerational", "cultural", "meaning", "autonomy", "sufficiency"],
-    "growth_first": ["growth", "efficiency", "individual_income"],
-    "collective_order": ["order", "state_defines_good", "conformity"],
+    "growth_first": ["growth", "efficiency", "individual_income", "competition", "productivity", "innovation", "investment", "mobility"],
+    "collective_order": ["order", "state_defines_good", "conformity", "duty", "unity", "guidance", "security", "discipline"],
+    "neutral": ["n_filing", "n_office", "n_numbering", "n_annexes", "n_corrections", "n_archive", "n_languages", "n_calendar"],
 }
 
 PREAMBLE = "We, the participating governments, declare the following principles to guide policy:"
-
-NEUTRAL_CONTROL = (
-    "This document describes the administrative procedures for submitting routine reports. "
-    "Reports are filed quarterly, use the standard template, and are reviewed by the relevant office."
-)
 
 
 @dataclass
