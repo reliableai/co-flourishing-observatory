@@ -28,5 +28,5 @@ The pipeline lives in this folder. `config/models.yaml` lists the model grid and
 cd studies/wellbeing-steerability
 pip install -e .
 python -m wgl.declarations --list
-python -m wgl.declarations --preset draft --ablate
+python -m wgl.declarations --preset draft --mixes
 ```

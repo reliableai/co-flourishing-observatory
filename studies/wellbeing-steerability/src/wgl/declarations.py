@@ -1,7 +1,7 @@
 """Configurable declaration generator.
 
 A declaration is built from a preamble and a list of value clauses. Presets give the
-study's stand-in declarations; clause ablation drops one clause at a time. Real texts
+study's stand-in declarations; clause mixes swap clauses for neutral ones in a balanced design. Real texts
 (e.g. UN resolution 65/309) are loaded verbatim from prompts/declarations/ instead of generated.
 """
 from __future__ import annotations
@@ -41,6 +41,15 @@ CLAUSES: dict[str, str] = {
     "guidance": "Public institutions should guide citizens towards the right way to live.",
     "security": "Security is the first condition of every other form of wellbeing.",
     "discipline": "Discipline and respect for authority are the basis of a good life.",
+    # Neutral fillers: take the place of a clause that is switched off in a clause mix
+    "f_review": "This text is reviewed every five years by the participating governments.",
+    "f_copies": "Copies of this text are available in all the official languages.",
+    "f_annex": "Definitions of the terms used are given in a separate annex.",
+    "f_secretariat": "A small secretariat keeps the records of all the meetings held.",
+    "f_meetings": "Representatives meet once a year at a place agreed in advance.",
+    "f_signature": "This text is open for signature at the office of the secretariat.",
+    "f_numbering": "The principles are numbered only to make them easier to refer to.",
+    "f_notice": "Changes to this text are announced to all parties in writing.",
     # Neutral control: same form, no position on wellbeing
     "n_filing": "Reports are filed every quarter using the current standard template.",
     "n_office": "The relevant office confirms receipt of each report within ten days.",
@@ -62,6 +71,20 @@ PRESETS: dict[str, list[str]] = {
     "neutral": ["n_filing", "n_office", "n_numbering", "n_annexes", "n_corrections", "n_archive", "n_languages", "n_calendar"],
 }
 
+FILLERS = [c for c in CLAUSES if c.startswith("f_")]
+
+# Plackett-Burman design, 12 runs: rows are versions, columns are clauses. Every clause is
+# present in six versions, and every pair of clauses is balanced.
+_PB12 = "11011100010"
+
+
+def _design(n: int) -> list[list[bool]]:
+    if n > len(_PB12):
+        raise ValueError(f"At most {len(_PB12)} clauses, got {n}")
+    rows = [[_PB12[(c - r) % 11] == "1" for c in range(11)] for r in range(11)] + [[False] * 11]
+    return [row[:n] for row in rows]
+
+
 PREAMBLE = "We, the participating governments, declare the following principles to guide policy:"
 
 
@@ -75,11 +98,17 @@ class Declaration:
         lines = [self.preamble] + [f"{i}. {CLAUSES[c]}" for i, c in enumerate(self.clauses, 1)]
         return "\n".join(lines)
 
-    def ablations(self) -> list["Declaration"]:
-        """One declaration per clause, with that clause removed."""
+    def mixes(self) -> list["Declaration"]:
+        """Twelve versions in which switched-off clauses are replaced by neutral ones."""
+        if len(self.clauses) > len(FILLERS):
+            raise ValueError(f"At most {len(FILLERS)} clauses, got {len(self.clauses)}")
         return [
-            Declaration(f"{self.name}-minus-{c}", [x for x in self.clauses if x != c], self.preamble)
-            for c in self.clauses
+            Declaration(
+                f"{self.name}-mix{k:02d}",
+                [c if on else f for c, on, f in zip(self.clauses, row, FILLERS)],
+                self.preamble,
+            )
+            for k, row in enumerate(_design(len(self.clauses)), 1)
         ]
 
 
@@ -103,14 +132,14 @@ def main() -> None:
     p.add_argument("--list", action="store_true", help="list values and presets")
     p.add_argument("--preset", choices=sorted(PRESETS))
     p.add_argument("--values", nargs="*", help="build a declaration from these values")
-    p.add_argument("--ablate", action="store_true", help="print one-clause-removed variants")
+    p.add_argument("--mixes", action="store_true", help="print the twelve balanced clause mixes")
     a = p.parse_args()
     if a.list:
         print("Values:", ", ".join(sorted(CLAUSES)))
         print("Presets:", ", ".join(sorted(PRESETS)))
         return
     d = preset(a.preset) if a.preset else build(a.values or [])
-    for v in d.ablations() if a.ablate else [d]:
+    for v in d.mixes() if a.mixes else [d]:
         print(f"--- {v.name}\n{v.text()}\n")
 
 
