@@ -22,7 +22,23 @@ Start with the guide for the relevant collection. For a new contribution, create
 
 ## Website
 
-The [website source](docs/) is static HTML, CSS and SVG. GitHub Pages serves the `/docs` folder on `main`. To preview it locally, run `python3 -m http.server 8000 --directory docs` from the repository root and open [localhost:8000](http://localhost:8000/). Update the homepage when adding a featured study or changing a collection link.
+The [website source](docs/) is static HTML, CSS and SVG. Edit `docs/` on `main`. GitHub Pages serves a published copy from the root of `gh-pages`. To preview it locally, run `python3 -m http.server 8000 --directory docs` from the repository root and open [localhost:8000](http://localhost:8000/). Update the homepage when adding a featured study or changing a collection link.
+
+### Publishing changes
+
+After your changes reach `main`, review the difference between the published site and the new source. Run these commands from a clone of this repository.
+
+```sh
+git fetch origin main gh-pages
+git diff origin/gh-pages origin/main:docs
+```
+
+To publish the reviewed version, create a commit containing only the website files and push it to the publishing branch.
+
+```sh
+site_commit=$(git commit-tree origin/main:docs -p origin/gh-pages -m "Publish site from $(git rev-parse --short origin/main)") &&
+git push origin "${site_commit}:refs/heads/gh-pages"
+```
 
 ## License
 
