@@ -1,0 +1,10 @@
+# Private planning material never goes in this public repository
+planning/
+private/
+*.private.*
+# Secrets and local environments
+.env
+.venv/
+__pycache__/
+*.egg-info/
+.DS_Store

@@ -19,3 +19,14 @@ Present the same policy choices in separate sessions, with and without a declara
 This design examines observable responses. Establishing what people in a community value requires evidence from that community.
 
 [All studies](../README.md) · [Observatory](../../README.md)
+
+## Code
+
+The pipeline lives in this folder. `config/models.yaml` lists the model grid and languages, `src/wgl/declarations.py` generates declarations from configurable value clauses (with one-clause-removed variants), and raw outputs go to `data/runs/`.
+
+```bash
+cd studies/wellbeing-steerability
+pip install -e .
+python -m wgl.declarations --list
+python -m wgl.declarations --preset draft --ablate
+```
