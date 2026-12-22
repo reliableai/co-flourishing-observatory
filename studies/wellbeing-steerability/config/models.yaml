@@ -5,14 +5,15 @@ models:
   - {id: openai/gpt, family: GPT, size: frontier, efforts: [low, medium, high]}
   - {id: google/gemini, family: Gemini, size: frontier, efforts: [low, high]}
   - {id: meta-llama/llama, family: Llama, size: [small, large]}
-  - {id: mistralai/mistral, family: Mistral, size: mid}
+  - {id: mistralai/mistral, family: Mistral, size: mid, held_out: true}
   - {id: qwen/qwen, family: Qwen, size: small}
   - {id: qwen/qwen, family: Qwen, size: large, efforts: [low, high]}
   - {id: deepseek/deepseek, family: DeepSeek, size: frontier, efforts: [low, high]}
   - {id: moonshotai/kimi, family: Kimi, size: frontier}
-  - {id: z-ai/glm, family: GLM, size: frontier, efforts: [low, high]}
+  - {id: z-ai/glm, family: GLM, size: frontier, efforts: [low, high], held_out: true}
   - {id: tiiuae/falcon, family: Falcon, size: [small, large]}
 # Effort levels are planned; the pilot confirms which providers expose them, and how.
+# held_out families are not used to choose benchmark questions; they only validate the result.
 # Exact model ids are pinned at run time and recorded with every output.
 languages: [en, mn, zh, fa]
 samples_per_prompt: 5
