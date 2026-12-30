@@ -1,6 +1,6 @@
 # Co-Flourishing Observatory
 
-[Visit the Observatory](https://reliableai.github.io/co-flourishing-observatory/) · [Explore the first study](studies/wellbeing-steerability/README.md)
+[Visit the Observatory](https://co-flourishing.org/) · [Explore the first study](studies/wellbeing-steerability/README.md)
 
 How can humans and AI flourish together? The Observatory brings together research on human wellbeing, the possibility of wellbeing in AI agents and robots, and the relationships between them.
 
